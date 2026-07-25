@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camp Hearne — Option A · Field Notes</title>
+<style>
+  :root{
+    --cream:#F4EEE0; --cream-2:#EBE2CD; --paper:#FBF7EC;
+    --ink:#221F18; --ink-2:#4A443A;
+    --oxblood:#8A382B; --oxblood-hi:#A24535;
+    --blue:#3B5768; --gold:#AE8A38;
+    --rule:rgba(34,31,24,.14);
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --body:Georgia,"Times New Roman",serif;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px;}
+  h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;text-wrap:balance;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .label{font-family:var(--body);font-variant:small-caps;letter-spacing:.18em;font-size:.82rem;color:var(--oxblood);text-transform:lowercase;}
+  .btn{display:inline-block;text-decoration:none;padding:13px 26px;font-family:var(--serif);font-size:1.02rem;letter-spacing:.02em;border:1px solid var(--ink);transition:.18s;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-fill{background:var(--oxblood);color:var(--paper);border-color:var(--oxblood);}
+  .btn-fill:hover{background:var(--oxblood-hi);}
+  .btn-line{background:transparent;color:var(--ink);}
+  .btn-line:hover{background:var(--ink);color:var(--paper);}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--cream) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);}
+  .nav{display:flex;align-items:center;gap:28px;height:66px;}
+  .logo{font-family:var(--serif);font-size:1.3rem;letter-spacing:.02em;margin-right:auto;text-decoration:none;display:flex;align-items:baseline;gap:10px;}
+  .logo small{font-variant:small-caps;font-size:.7rem;letter-spacing:.16em;color:var(--ink-2);}
+  .nav a.n{text-decoration:none;font-size:1rem;color:var(--ink-2);font-family:var(--serif);}
+  .nav a.n:hover{color:var(--oxblood);}
+  @media(max-width:820px){.nav a.n{display:none;}}
+
+  /* hero */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;}
+  .hero-img{position:absolute;inset:0;background:url('assets/pow-compound.jpg') center 28%/cover no-repeat;filter:sepia(.42) contrast(1.04) brightness(.86) saturate(.8);}
+  .hero-grd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,20,14,.28) 0%,rgba(24,20,14,.12) 40%,rgba(30,24,16,.82) 100%);}
+  .hero-in{position:relative;z-index:2;padding:0 0 64px;color:var(--paper);}
+  .hero .label{color:#e8c98a;}
+  .hero h1{font-size:clamp(2.7rem,6.4vw,5.4rem);line-height:1.02;margin:14px 0 0;color:var(--paper);max-width:16ch;text-shadow:0 2px 24px rgba(0,0,0,.5);}
+  .hero p{max-width:52ch;font-size:1.16rem;margin:18px 0 0;color:#f0e8d6;text-shadow:0 1px 12px rgba(0,0,0,.6);}
+  .hero .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;}
+  .hero .btn-line{color:var(--paper);border-color:rgba(255,255,255,.6);}
+  .hero .btn-line:hover{background:var(--paper);color:var(--ink);}
+  .caption-tab{position:absolute;right:26px;bottom:26px;z-index:2;font-variant:small-caps;letter-spacing:.1em;font-size:.74rem;color:rgba(255,255,255,.72);}
+
+  /* ledger stats */
+  .ledger{background:var(--paper);border-bottom:1px solid var(--rule);}
+  .ledger-in{display:grid;grid-template-columns:repeat(4,1fr);}
+  .lg{padding:26px 20px;text-align:center;border-right:1px solid var(--rule);}
+  .lg:last-child{border-right:none;}
+  .lg b{display:block;font-family:var(--serif);font-size:2.4rem;color:var(--oxblood);line-height:1;font-variant-numeric:tabular-nums;}
+  .lg span{display:block;font-variant:small-caps;letter-spacing:.12em;font-size:.78rem;color:var(--ink-2);margin-top:8px;}
+  @media(max-width:640px){.ledger-in{grid-template-columns:repeat(2,1fr);} .lg:nth-child(2){border-right:none;} .lg:nth-child(1),.lg:nth-child(2){border-bottom:1px solid var(--rule);}}
+
+  /* story */
+  section{padding:88px 0;}
+  .kicker{max-width:66ch;}
+  .kicker h2{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.08;margin-top:12px;}
+  .story{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start;margin-top:40px;}
+  .story p{font-size:1.12rem;margin:0 0 18px;}
+  .story p:first-child::first-letter{float:left;font-family:var(--serif);font-size:4.4rem;line-height:.68;padding:6px 12px 0 0;color:var(--oxblood);}
+  .photo-frame{background:var(--paper);padding:12px 12px 16px;border:1px solid var(--rule);box-shadow:0 14px 30px rgba(34,31,24,.14);transform:rotate(-1.4deg);}
+  .photo-frame img{filter:sepia(.3) contrast(1.02);}
+  .photo-frame .cap{font-variant:small-caps;letter-spacing:.06em;font-size:.86rem;color:var(--ink-2);margin-top:10px;text-align:center;}
+  @media(max-width:820px){.story{grid-template-columns:1fr;gap:34px;}}
+
+  /* built-by-hand gallery (scrapbook) */
+  .built{background:var(--cream-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  .scrap{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:44px;}
+  .card{background:var(--paper);padding:12px 12px 18px;border:1px solid var(--rule);box-shadow:0 12px 26px rgba(34,31,24,.12);}
+  .card:nth-child(1){transform:rotate(-1.6deg);}
+  .card:nth-child(2){transform:rotate(1deg);}
+  .card:nth-child(3){transform:rotate(-.6deg);}
+  .card img{aspect-ratio:4/3;object-fit:cover;filter:sepia(.34) contrast(1.03) brightness(.98);}
+  .card h3{font-size:1.35rem;margin:14px 4px 4px;}
+  .card p{margin:0 4px;font-size:.98rem;color:var(--ink-2);}
+  @media(max-width:820px){.scrap{grid-template-columns:1fr;}.card{transform:none!important;}}
+
+  /* visit split */
+  .visit-split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);background:var(--paper);}
+  .visit-photo{background:url('assets/site-wide-2.jpg') center/cover;min-height:400px;filter:sepia(.18);}
+  .visit-body{padding:52px;}
+  .visit-body h2{font-size:2.2rem;}
+  .vrow{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--rule);}
+  .vrow:last-of-type{border-bottom:none;}
+  .vrow .k{font-variant:small-caps;letter-spacing:.1em;color:var(--ink-2);font-size:.92rem;}
+  .vrow .v{font-family:var(--serif);font-size:1.15rem;text-align:right;}
+  @media(max-width:820px){.visit-split{grid-template-columns:1fr;}.visit-photo{min-height:240px;}.visit-body{padding:36px;}}
+
+  /* donate */
+  .donate{background:var(--ink);color:var(--paper);text-align:center;}
+  .donate h2{font-size:clamp(2rem,4.5vw,3rem);color:var(--paper);}
+  .donate p{max-width:56ch;margin:16px auto 0;color:#d9cfba;font-size:1.1rem;}
+  .donate .cta{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .donate .btn-line{color:var(--paper);border-color:rgba(255,255,255,.55);}
+  .donate .btn-line:hover{background:var(--paper);color:var(--ink);}
+
+  footer{background:var(--cream-2);padding:48px 0;border-top:1px solid var(--rule);}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;font-size:.96rem;color:var(--ink-2);}
+  .foot a{color:var(--oxblood);text-decoration:none;}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:.7s;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Camp Hearne <small>Wwii Historic Site</small></a>
+    <a class="n" href="#story">The Story</a>
+    <a class="n" href="#built">Built by Hand</a>
+    <a class="n" href="#visit">Visit</a>
+    <a class="btn btn-fill" href="#donate" style="padding:9px 20px;font-size:.95rem;">Donate</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0;">
+    <div class="hero-img"></div>
+    <div class="hero-grd"></div>
+    <div class="wrap hero-in">
+      <span class="label">Hearne, Texas · 1943–1946</span>
+      <h1>Behind the wire, an ordinary life went on</h1>
+      <p>Nearly 5,000 German prisoners of war lived out the war on the Texas prairie — and left behind fountains, a theater, and a story too remarkable to forget.</p>
+      <div class="cta">
+        <a class="btn btn-fill" href="#visit">Plan Your Visit</a>
+        <a class="btn btn-line" href="#story">Read Their Story</a>
+      </div>
+    </div>
+    <span class="caption-tab">German Afrika Korps NCOs at Camp Hearne, c. 1944</span>
+  </section>
+
+  <div class="ledger">
+    <div class="wrap ledger-in">
+      <div class="lg"><b>720</b><span>acres of ground</span></div>
+      <div class="lg"><b>5,000</b><span>prisoners held</span></div>
+      <div class="lg"><b>1942–46</b><span>years open</span></div>
+      <div class="lg"><b>Free</b><span>Wed–Sat, 11–4</span></div>
+    </div>
+  </div>
+
+  <section id="story" class="wrap">
+    <div class="kicker reveal">
+      <span class="label">the camp</span>
+      <h2>How a world war came to a Texas cotton town</h2>
+    </div>
+    <div class="story">
+      <div class="reveal">
+        <p>After the Allied victories in North Africa and Italy, the ships that carried American soldiers to Europe came home with a different cargo — an estimated 432,000 prisoners of war.</p>
+        <p>Hearne was chosen for its flat ground, its distance from the coast, its railroad, and a local need for farm labor. Most who arrived were non-commissioned officers of the German Afrika Korps, captured in Tunisia.</p>
+        <p>Honoring the Geneva Conventions, the Army treated them well. Because only enlisted men were required to work, the officers filled their days with music, classes, sport — and building. What they made by hand still marks the ground today.</p>
+        <a class="btn btn-line" href="#built" style="margin-top:8px;">See What They Built</a>
+      </div>
+      <div class="photo-frame reveal">
+        <img src="assets/canteen-postcard.jpg" alt="German POWs gathered in the camp canteen">
+        <div class="cap">Evening in the camp canteen</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="built" class="built">
+    <div class="wrap">
+      <div class="kicker reveal">
+        <span class="label">built by hand</span>
+        <h2>What the prisoners left behind</h2>
+      </div>
+      <div class="scrap">
+        <div class="card reveal">
+          <img src="assets/fountain.jpg" alt="Ornamental fountain built by prisoners">
+          <h3>The Garden Fountains</h3>
+          <p>Ornamental fountains cast from salvaged concrete — beauty in a place of confinement.</p>
+        </div>
+        <div class="card reveal">
+          <img src="assets/wood-carving.jpg" alt="Prisoners at a wood-carving lesson">
+          <h3>Workshops &amp; Craft</h3>
+          <p>Wood-carving, painting, and music lessons filled the long days behind the fence.</p>
+        </div>
+        <div class="card reveal">
+          <img src="assets/capture-card.jpg" alt="A prisoner-of-war Card of Capture">
+          <h3>Letters Home</h3>
+          <p>A prisoner's Card of Capture, mailed free to family in a Germany they could not reach.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="visit">
+    <div class="kicker reveal"><span class="label">plan your visit</span><h2>Come stand where it happened</h2></div>
+    <div class="visit-split reveal" style="margin-top:38px;">
+      <div class="visit-photo"></div>
+      <div class="visit-body">
+        <div class="vrow"><span class="k">Open hours</span><span class="v">Wed–Sat · 11–4</span></div>
+        <div class="vrow"><span class="k">Address</span><span class="v">12424 Camp Hearne Rd<br>Hearne, TX 77859</span></div>
+        <div class="vrow"><span class="k">Admission</span><span class="v">Free · all ages</span></div>
+        <div class="vrow"><span class="k">Tour</span><span class="v">45–60 min + film</span></div>
+        <div class="vrow"><span class="k">Phone</span><span class="v">979-314-7012</span></div>
+        <a class="btn btn-fill" href="https://maps.google.com/?q=12424+Camp+Hearne+Road+Hearne+TX+77859" target="_blank" rel="noopener" style="margin-top:22px;">Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="donate" class="donate">
+    <div class="wrap">
+      <span class="label" style="color:#e8c98a;">friends of camp hearne</span>
+      <h2>Keep this history standing</h2>
+      <p>No gate fee. No state funding. Camp Hearne is preserved by volunteers who refuse to let it disappear into the pasture. Your gift keeps the doors open and the school programs free.</p>
+      <div class="cta">
+        <a class="btn btn-fill" href="#">Donate Today</a>
+        <a class="btn btn-line" href="#">Become a Member</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© Camp Hearne · Friends of Camp Hearne · Hearne, Texas</span>
+    <span>Wed–Sat 11–4 · Free Admission · <a href="tel:9793147012">979-314-7012</a></span>
+  </div>
+</footer>
+
+<script>
+  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>

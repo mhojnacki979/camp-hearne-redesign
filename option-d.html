@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camp Hearne — Option D · Roll Call</title>
+<style>
+  :root{
+    --paper:#F6F1E7; --paper-2:#ECE4D3; --deep:#2B2418; --ink:#33291B; --ink-2:#5E523E;
+    --umber:#7A4A24; --umber-hi:#8F5A2E; --olive:#5E6142; --gold:#B0863A;
+    --rule:rgba(51,41,27,.16);
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --hum:"Trebuchet MS","Segoe UI",Optima,Candara,-apple-system,sans-serif;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--hum);line-height:1.68;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;text-wrap:balance;}
+  .eyebrow{text-transform:uppercase;letter-spacing:.26em;font-size:.72rem;color:var(--umber);font-weight:700;}
+  .sepia{filter:sepia(.5) contrast(1.03) brightness(.98);}
+  .btn{display:inline-block;text-decoration:none;padding:13px 28px;font-family:var(--hum);font-weight:700;letter-spacing:.03em;font-size:.9rem;border-radius:2px;transition:.18s;}
+  .btn-fill{background:var(--umber);color:var(--paper);}
+  .btn-fill:hover{background:var(--umber-hi);transform:translateY(-2px);}
+  .btn-line{border:1.5px solid var(--ink);color:var(--ink);}
+  .btn-line:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px);}
+
+  header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);}
+  .nav{display:flex;align-items:center;gap:28px;height:66px;}
+  .logo{font-family:var(--serif);font-size:1.3rem;margin-right:auto;text-decoration:none;}
+  .nav a.n{text-decoration:none;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);font-weight:600;}
+  .nav a.n:hover{color:var(--umber);}
+  @media(max-width:820px){.nav a.n{display:none;}}
+
+  /* hero: portrait left, text right */
+  .hero{padding:70px 0 84px;}
+  .hero-in{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center;}
+  .hero-photo{position:relative;}
+  .hero-photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:center 30%;border:10px solid var(--paper);box-shadow:0 22px 44px rgba(43,36,24,.28);}
+  .hero-photo .tag{position:absolute;bottom:-14px;left:22px;background:var(--umber);color:var(--paper);font-family:var(--hum);font-size:.78rem;letter-spacing:.04em;padding:8px 16px;font-weight:700;}
+  .hero-txt h1{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.03;margin:16px 0 0;}
+  .hero-txt p{font-size:1.18rem;margin:20px 0 0;max-width:46ch;color:var(--ink-2);}
+  .hero-txt .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;}
+  @media(max-width:820px){.hero-in{grid-template-columns:1fr;gap:40px;}}
+
+  /* quote band */
+  .quote{background:var(--deep);color:var(--paper);padding:80px 0;text-align:center;}
+  .quote blockquote{margin:0 auto;max-width:24ch;font-family:var(--serif);font-size:clamp(1.8rem,4.2vw,2.8rem);line-height:1.22;}
+  .quote cite{display:block;margin-top:24px;font-family:var(--hum);font-style:normal;text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;color:var(--gold);}
+
+  section{padding:88px 0;}
+  .kick{max-width:60ch;}
+  .kick h2{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.08;margin-top:12px;}
+  .kick p{color:var(--ink-2);font-size:1.08rem;margin-top:12px;}
+
+  /* faces grid */
+  .faces{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px;}
+  .face{background:var(--paper);border:1px solid var(--rule);box-shadow:0 12px 26px rgba(43,36,24,.12);}
+  .face img{aspect-ratio:1/1;object-fit:cover;}
+  .face .cap{padding:18px 20px 22px;}
+  .face h3{font-size:1.3rem;}
+  .face p{margin:6px 0 0;font-size:.96rem;color:var(--ink-2);}
+  @media(max-width:820px){.faces{grid-template-columns:1fr;}}
+
+  /* artifact feature */
+  .artifact{background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  .art-in{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+  .art-in img{border:8px solid var(--paper);box-shadow:0 18px 40px rgba(43,36,24,.22);transform:rotate(-1.5deg);}
+  .art-in h2{font-size:clamp(1.9rem,4vw,2.7rem);}
+  .art-in p{font-size:1.1rem;margin-top:16px;color:var(--ink-2);}
+  @media(max-width:820px){.art-in{grid-template-columns:1fr;gap:32px;}}
+
+  /* visit */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);background:var(--paper);}
+  .visit-photo{background:url('assets/site-wide-2.jpg') center/cover;min-height:380px;}
+  .visit-photo{filter:sepia(.2);}
+  .visit-body{padding:50px;}
+  .visit-body h2{font-size:2.2rem;}
+  .vr{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--rule);}
+  .vr:last-of-type{border-bottom:none;}
+  .vr .k{text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;color:var(--ink-2);font-weight:600;}
+  .vr .v{font-family:var(--serif);font-size:1.14rem;text-align:right;}
+  @media(max-width:820px){.visit{grid-template-columns:1fr;}.visit-photo{min-height:230px;}.visit-body{padding:36px;}}
+
+  /* donate */
+  .donate{background:var(--umber);color:var(--paper);text-align:center;}
+  .donate h2{font-size:clamp(2rem,4.6vw,3rem);color:var(--paper);}
+  .donate p{max-width:54ch;margin:16px auto 0;font-size:1.12rem;color:#f2e7d6;}
+  .donate .cta{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .donate .btn-line{border-color:rgba(255,255,255,.6);color:var(--paper);}
+  .donate .btn-line:hover{background:var(--paper);color:var(--umber);}
+  .donate .btn-fill{background:var(--paper);color:var(--umber);}
+  .donate .btn-fill:hover{background:#fff;}
+
+  footer{background:var(--deep);color:#cbbfa6;padding:44px 0;}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:.92rem;}
+  .foot a{color:var(--gold);text-decoration:none;}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:.7s;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Camp Hearne</a>
+    <a class="n" href="#people">The People</a>
+    <a class="n" href="#letters">Letters Home</a>
+    <a class="n" href="#visit">Visit</a>
+    <a class="btn btn-fill" href="#donate" style="padding:9px 20px;">Donate</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-photo reveal">
+        <img class="sepia" src="assets/pow-compound.jpg" alt="German Afrika Korps prisoners at Camp Hearne">
+        <span class="tag">Afrika Korps NCOs · Camp Hearne</span>
+      </div>
+      <div class="hero-txt reveal">
+        <span class="eyebrow">Every prisoner had a name</span>
+        <h1>The men behind the wire</h1>
+        <p>Nearly 5,000 German soldiers spent the war here — far from home, treated by the rules, and remembered today by the people who keep their story.</p>
+        <div class="cta">
+          <a class="btn btn-fill" href="#people">Meet the Camp</a>
+          <a class="btn btn-line" href="#visit">Plan a Visit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap">
+      <blockquote>“We were enemies. We were also, for three years, neighbors.”</blockquote>
+      <cite>— The story Camp Hearne keeps</cite>
+    </div>
+  </section>
+
+  <section id="people" class="wrap">
+    <div class="kick reveal">
+      <span class="eyebrow">Camp life</span>
+      <h2>Not just prisoners — musicians, carvers, gardeners, teachers</h2>
+      <p>With only the enlisted men required to work, the officers of the Afrika Korps built a whole civic life behind the fence.</p>
+    </div>
+    <div class="faces">
+      <div class="face reveal">
+        <img class="sepia" src="assets/canteen-postcard.jpg" alt="Prisoners in the canteen">
+        <div class="cap"><h3>The Canteen</h3><p>Evenings over a beer, ration coupons in hand — an ordinary comfort in an extraordinary place.</p></div>
+      </div>
+      <div class="face reveal">
+        <img class="sepia" src="assets/wood-carving.jpg" alt="A wood-carving lesson">
+        <div class="cap"><h3>The Workshop</h3><p>Master carvers taught classes; their pieces are still on display in the museum today.</p></div>
+      </div>
+      <div class="face reveal">
+        <img class="sepia" src="assets/fountain.jpg" alt="A prisoner-built fountain">
+        <div class="cap"><h3>The Gardeners</h3><p>They cast fountains and planted grounds — small acts of beauty behind the wire.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="letters" class="artifact">
+    <div class="wrap art-in">
+      <img class="reveal" src="assets/capture-card.jpg" alt="A prisoner-of-war Card of Capture addressed to Germany">
+      <div class="reveal">
+        <span class="eyebrow">Letters home</span>
+        <h2>“Filled in by each prisoner immediately after his capture”</h2>
+        <p>This Card of Capture — mailed postage-free to a Frau in Germany — is one of hundreds of personal artifacts the museum preserves. Each one a name, an address, a family waiting for word.</p>
+        <a class="btn btn-line" href="#visit" style="margin-top:22px;">See the Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="visit">
+    <div class="kick reveal"><span class="eyebrow">Plan your visit</span><h2>Come meet them yourself</h2></div>
+    <div class="visit reveal" style="margin-top:36px;">
+      <div class="visit-photo"></div>
+      <div class="visit-body">
+        <div class="vr"><span class="k">Open hours</span><span class="v">Wed–Sat · 11–4</span></div>
+        <div class="vr"><span class="k">Address</span><span class="v">12424 Camp Hearne Rd<br>Hearne, TX 77859</span></div>
+        <div class="vr"><span class="k">Admission</span><span class="v">Free · all ages</span></div>
+        <div class="vr"><span class="k">Tour</span><span class="v">45–60 min + film</span></div>
+        <div class="vr"><span class="k">Phone</span><span class="v">979-314-7012</span></div>
+        <a class="btn btn-fill" href="https://maps.google.com/?q=12424+Camp+Hearne+Road+Hearne+TX+77859" target="_blank" rel="noopener" style="margin-top:22px;">Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="donate" class="donate">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#f2e7d6;">Friends of Camp Hearne</span>
+      <h2>Help us remember them</h2>
+      <p>Every artifact preserved, every school group welcomed, every door kept open is the work of volunteers and donors. There is no admission fee — only your generosity.</p>
+      <div class="cta">
+        <a class="btn btn-fill" href="#">Donate Today</a>
+        <a class="btn btn-line" href="#">Become a Member</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Camp Hearne · Friends of Camp Hearne · Hearne, Texas</span>
+    <span>Wed–Sat 11–4 · <a href="tel:9793147012">979-314-7012</a></span>
+  </div>
+</footer>
+
+<script>
+  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
